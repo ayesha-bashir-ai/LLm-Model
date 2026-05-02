@@ -1,0 +1,24 @@
+﻿app:
+  name: "Courage Is Calling Chatbot"
+  version: "1.0.0"
+
+model:
+  name: "Qwen/Qwen2-0.5B"
+  lora_r: 8
+  lora_alpha: 32
+  lora_dropout: 0.1
+
+training:
+  output_dir: "models/fine_tuned/courage_bot"
+  batch_size: 2
+  gradient_accumulation: 4
+  epochs: 3
+  learning_rate: 2e-4
+  max_length: 512
+
+data:
+  book_path: "data/raw/courage_is_calling.txt"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
